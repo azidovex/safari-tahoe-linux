@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safari Tahoe 27 for Ubuntu — Liquid Glass WebKit Browser</title>
+<style>
+  :root {
+    --fg: #f5f5f7;
+    --muted: rgba(245, 245, 247, 0.68);
+    --glass: rgba(34, 38, 48, 0.52);
+    --glass-border: rgba(255, 255, 255, 0.18);
+    --accent: #0a84ff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+    color: var(--fg);
+    background: #0d1320;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  .bg-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background:
+      radial-gradient(circle at 18% 15%, rgba(10, 132, 255, 0.34), transparent 44%),
+      radial-gradient(circle at 82% 20%, rgba(94, 92, 230, 0.30), transparent 46%),
+      radial-gradient(circle at 50% 88%, rgba(48, 209, 88, 0.16), transparent 48%),
+      linear-gradient(160deg, #0b1628 0%, #111827 52%, #0a0c12 100%);
+    transition: background 380ms ease;
+  }
+  .bg-canvas.dusk {
+    background:
+      radial-gradient(circle at 20% 18%, rgba(191, 90, 242, 0.34), transparent 46%),
+      radial-gradient(circle at 82% 24%, rgba(255, 100, 130, 0.24), transparent 46%),
+      linear-gradient(160deg, #1b1128 0%, #151424 55%, #0c0c12 100%);
+  }
+  .bg-canvas.minimal {
+    background: linear-gradient(180deg, #1c1c1e 0%, #121214 100%);
+  }
+  .wrap {
+    position: relative;
+    z-index: 2;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 56px 24px 88px;
+  }
+  .hero {
+    text-align: center;
+    margin-bottom: 44px;
+  }
+  .pill-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(28px) saturate(190%);
+    -webkit-backdrop-filter: blur(28px) saturate(190%);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #5ac8fa;
+    margin-bottom: 18px;
+  }
+  h1 {
+    font-size: clamp(34px, 5vw, 54px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+    margin-bottom: 14px;
+  }
+  .sub {
+    max-width: 660px;
+    margin: 0 auto 28px;
+    font-size: 16.5px;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .cta-row {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 22px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 140ms ease, background 140ms ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 8px 24px rgba(10, 132, 255, 0.36);
+  }
+  .btn-glass {
+    background: var(--glass);
+    color: var(--fg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(24px);
+  }
+
+  /* Interactive Safari Tahoe 27 Window Preview */
+  .window-frame {
+    border-radius: 18px;
+    overflow: hidden;
+    background: rgba(24, 26, 34, 0.62);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 32px 80px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(36px) saturate(210%);
+    -webkit-backdrop-filter: blur(36px) saturate(210%);
+    margin-bottom: 44px;
+  }
+  .toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    background: rgba(28, 32, 42, 0.72);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+  }
+  .pill-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    font-size: 13px;
+    color: rgba(245, 245, 247, 0.85);
+  }
+  .url-capsule {
+    flex: 1;
+    max-width: 460px;
+    text-align: center;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 13px;
+    color: rgba(245, 245, 247, 0.72);
+  }
+  .win-ctrls {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-left: 10px;
+    border-left: 1px solid rgba(255, 255, 255, 0.12);
+    color: rgba(245, 245, 247, 0.86);
+    font-size: 13px;
+  }
+  .preview-body {
+    padding: 36px 28px 30px;
+  }
+  .sec-title {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+  .fav-row {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  @media (max-width: 760px) {
+    .fav-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  .fav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  .sq {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 20px;
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.32), inset 0 1px 0 rgba(255,255,255,0.28);
+  }
+  .privacy-glass {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 20px;
+    border-radius: 14px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(32px) saturate(200%);
+  }
+  .wp-switcher {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 18px;
+  }
+  .wp-btn {
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass);
+    color: var(--fg);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .wp-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin-bottom: 36px;
+  }
+  .card {
+    padding: 20px 22px;
+    border-radius: 16px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(32px) saturate(200%);
+    box-shadow: 0 10px 28px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.16);
+  }
+  .card h3 { font-size: 15.5px; margin-bottom: 6px; }
+  .card p { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+  pre {
+    padding: 18px 20px;
+    border-radius: 14px;
+    background: rgba(14, 16, 22, 0.78);
+    border: 1px solid var(--glass-border);
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #c9e7ff;
+  }
+</style>
+</head>
+<body>
+<div class="bg-canvas" id="bg"></div>
+<main class="wrap">
+  <section class="hero">
+    <div class="pill-badge">Open-Source WebKit2GTK 2.52 • GTK 3 • Ubuntu</div>
+    <h1>Safari Tahoe 27 for Ubuntu</h1>
+    <p class="sub">
+      A native, lag-free Linux browser crafted with macOS Tahoe 27 Liquid Glass aesthetics,
+      adaptive webpage toolbar tinting, full <code>safari://settings</code>, and real open-source WebKit rendering.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://github.com/azidovex/safari-tahoe-linux">View on GitHub</a>
+      <a class="btn btn-glass" href="#install">Quick Install</a>
+    </div>
+  </section>
+
+  <section class="window-frame">
+    <div class="toolbar">
+      <div class="pill-group"><span>◧</span><span>‹</span><span>›</span></div>
+      <div class="url-capsule">Search or enter website name</div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div class="pill-group"><span>↓</span><span>⇧</span><span>＋</span><span>⊞</span><span>⋯</span></div>
+        <div class="win-ctrls"><span>—</span><span>❐</span><span>✕</span></div>
+      </div>
+    </div>
+    <div class="preview-body">
+      <div class="sec-title">Favorites</div>
+      <div class="fav-row">
+        <div class="fav"><div class="sq" style="background:#1d1d1f"></div>Apple</div>
+        <div class="fav"><div class="sq" style="background:#007aff">☁</div>iCloud</div>
+        <div class="fav"><div class="sq" style="background:#4285f4">G</div>Google</div>
+        <div class="fav"><div class="sq" style="background:#ff0000">▶</div>YouTube</div>
+        <div class="fav"><div class="sq" style="background:#24292f">⌘</div>GitHub</div>
+        <div class="fav"><div class="sq" style="background:#636466">W</div>Wikipedia</div>
+        <div class="fav"><div class="sq" style="background:#ff4500">R</div>Reddit</div>
+        <div class="fav"><div class="sq" style="background:#de5833">D</div>DuckDuckGo</div>
+      </div>
+      <div class="sec-title">Privacy Report</div>
+      <div class="privacy-glass">
+        <div>
+          <strong>Intelligent Tracking Prevention Active</strong>
+          <div style="font-size:13px;color:var(--muted);margin-top:3px;">Powered by open-source WebKit 2.52 with adaptive Liquid Glass UI.</div>
+        </div>
+        <span style="color:var(--muted)">›</span>
+      </div>
+      <div class="wp-switcher">
+        <button class="wp-btn active" onclick="setBg('', this)">Tahoe Glass</button>
+        <button class="wp-btn" onclick="setBg('dusk', this)">Tahoe Dusk</button>
+        <button class="wp-btn" onclick="setBg('minimal', this)">Minimal</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <h3>High-Blur Liquid Glass</h3>
+      <p>Frosted glass Start Page cards, Customize popover, custom macOS Liquid Glass dropdowns, and adaptive webpage toolbar tinting.</p>
+    </div>
+    <div class="card">
+      <h3>Full safari://settings</h3>
+      <p>All 11 macOS Safari Settings tabs plus Developer &amp; Feature Flags, wired live to WebKit2GTK and persistent JSON storage.</p>
+    </div>
+    <div class="card">
+      <h3>Reader, Context Menu &amp; DevTools</h3>
+      <p>Tahoe Reader View with Summary &amp; TOC, custom Liquid Glass right-click menu, Distraction Control, and WebKit Web Inspector.</p>
+    </div>
+  </section>
+
+  <section id="install">
+    <div class="sec-title">Install &amp; Launch on Ubuntu</div>
+    <pre>git clone https://github.com/azidovex/safari-tahoe-linux.git
+cd safari-tahoe-linux
+chmod +x launch.sh
+./launch.sh</pre>
+  </section>
+</main>
+<script>
+function setBg(cls, btn) {
+  const el = document.getElementById('bg');
+  el.className = 'bg-canvas' + (cls ? ' ' + cls : '');
+  document.querySelectorAll('.wp-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>

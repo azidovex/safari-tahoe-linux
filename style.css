@@ -1,0 +1,687 @@
+/* Safari Tahoe 27 (Liquid Glass) for Ubuntu — GTK 3.24 Clean CSS (Zero Warnings) */
+
+window.safari-window {
+    background-color: #f5f5f7;
+    color: #1d1d1f;
+    border: 1px solid rgba(0, 0, 0, 0.14);
+}
+
+window.safari-window.safari-dark {
+    background-color: #1e1e20;
+    color: #f5f5f7;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+window.safari-window.safari-private {
+    background-color: #1c1c20;
+    color: #f5f5f7;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+}
+
+/* Unified macOS Tahoe 27 Liquid Glass Toolbar */
+.safari-toolbar {
+    background-color: rgba(246, 246, 248, 0.94);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72);
+    padding: 8px 6px 8px 12px;
+    min-height: 36px;
+    transition: background-color 280ms ease, border-color 280ms ease;
+}
+
+.safari-dark .safari-toolbar {
+    background-color: rgba(38, 38, 42, 0.94);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.safari-private .safari-toolbar {
+    background-color: rgba(28, 28, 32, 0.96);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Signature macOS Tahoe 27 Grouped Liquid Glass Pill Clusters */
+.toolbar-glass-pill {
+    background-color: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 16px;
+    padding: 1px 3px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 1px 3px rgba(0, 0, 0, 0.05);
+    transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.safari-dark .toolbar-glass-pill,
+.safari-private .toolbar-glass-pill,
+.toolbar-is-dark .toolbar-glass-pill {
+    background-color: rgba(255, 255, 255, 0.085);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 1px 3px rgba(0, 0, 0, 0.20);
+}
+
+.pill-sep {
+    background-color: rgba(0, 0, 0, 0.10);
+    min-width: 1px;
+    margin: 6px 2px;
+}
+
+.safari-dark .pill-sep,
+.safari-private .pill-sep,
+.toolbar-is-dark .pill-sep {
+    background-color: rgba(255, 255, 255, 0.14);
+}
+
+/* Subtle vertical toolbar separator */
+.toolbar-sep {
+    background-color: rgba(0, 0, 0, 0.10);
+    min-width: 1px;
+    margin: 7px 5px;
+}
+
+.safari-dark .toolbar-sep,
+.safari-private .toolbar-sep,
+.toolbar-is-dark .toolbar-sep {
+    background-color: rgba(255, 255, 255, 0.14);
+}
+
+/* Toolbar SF-Symbol Icon Buttons */
+button.safari-icon-btn {
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+    border-radius: 12px;
+    min-width: 28px;
+    min-height: 28px;
+    padding: 0 5px;
+    transition: background-color 110ms ease, opacity 110ms ease;
+}
+
+button.safari-icon-btn:hover {
+    background-color: rgba(0, 0, 0, 0.065);
+}
+
+button.safari-icon-btn:active,
+button.safari-icon-btn:checked {
+    background-color: rgba(0, 0, 0, 0.11);
+}
+
+button.safari-icon-btn:disabled {
+    opacity: 0.30;
+}
+
+.safari-dark button.safari-icon-btn:hover,
+.safari-private button.safari-icon-btn:hover,
+.toolbar-is-dark button.safari-icon-btn:hover {
+    background-color: rgba(255, 255, 255, 0.11);
+}
+
+.safari-dark button.safari-icon-btn:active,
+.safari-private button.safari-icon-btn:active,
+.toolbar-is-dark button.safari-icon-btn:active {
+    background-color: rgba(255, 255, 255, 0.17);
+}
+
+/* Chrome-Style Right-Side Window Controls (Seamless with Toolbar) */
+.win-controls {
+    margin-left: 2px;
+}
+
+button.win-ctrl-btn {
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+    border-radius: 6px;
+    min-width: 40px;
+    min-height: 30px;
+    padding: 0;
+    margin: 0 1px;
+    transition: background-color 100ms ease;
+}
+
+button.win-ctrl-btn:hover {
+    background-color: rgba(0, 0, 0, 0.08);
+}
+
+button.win-ctrl-btn:active {
+    background-color: rgba(0, 0, 0, 0.14);
+}
+
+.safari-dark button.win-ctrl-btn:hover,
+.safari-private button.win-ctrl-btn:hover,
+.toolbar-is-dark button.win-ctrl-btn:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.safari-dark button.win-ctrl-btn:active,
+.safari-private button.win-ctrl-btn:active,
+.toolbar-is-dark button.win-ctrl-btn:active {
+    background-color: rgba(255, 255, 255, 0.19);
+}
+
+button.win-ctrl-close:hover {
+    background-color: #e81123;
+}
+
+button.win-ctrl-close:active {
+    background-color: #c50f1f;
+}
+
+/* Floating Tahoe 27 Liquid Glass Capsule Smart Search Field */
+.url-bar-shell {
+    background-color: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(0, 0, 0, 0.09);
+    border-radius: 16px;
+    min-height: 32px;
+    padding: 0 7px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 1px 3px rgba(0, 0, 0, 0.05);
+    transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.url-bar-shell:hover {
+    background-color: rgba(255, 255, 255, 0.84);
+    border-color: rgba(0, 0, 0, 0.13);
+}
+
+.url-bar-shell.focused {
+    background-color: #ffffff;
+    border: 1.5px solid #007aff;
+    box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.30);
+}
+
+.safari-dark .url-bar-shell,
+.toolbar-is-dark .url-bar-shell {
+    background-color: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.11), 0 1px 3px rgba(0, 0, 0, 0.20);
+}
+
+.safari-dark .url-bar-shell:hover,
+.toolbar-is-dark .url-bar-shell:hover {
+    background-color: rgba(255, 255, 255, 0.13);
+    border-color: rgba(255, 255, 255, 0.17);
+}
+
+.safari-dark .url-bar-shell.focused,
+.toolbar-is-dark .url-bar-shell.focused {
+    background-color: #1c1c1e;
+    border: 1.5px solid #0a84ff;
+    box-shadow: 0 0 0 3px rgba(10, 132, 255, 0.36);
+}
+
+.safari-private .url-bar-shell {
+    background-color: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+.safari-private .url-bar-shell.focused {
+    background-color: #1c1c20;
+    border: 1.5px solid #bf5af2;
+    box-shadow: 0 0 0 3px rgba(191, 90, 242, 0.32);
+}
+
+entry.safari-url-entry {
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+    outline: none;
+    padding: 0 6px;
+    min-height: 28px;
+    font-size: 13px;
+    font-weight: 400;
+    color: #1d1d1f;
+    caret-color: #007aff;
+}
+
+.url-placeholder-lbl {
+    font-size: 13px;
+    font-weight: 400;
+    color: rgba(29, 29, 31, 0.46);
+}
+
+.safari-dark entry.safari-url-entry,
+.safari-private entry.safari-url-entry,
+.toolbar-is-dark entry.safari-url-entry {
+    color: #f5f5f7;
+    caret-color: #0a84ff;
+}
+
+.safari-dark .url-placeholder-lbl,
+.safari-private .url-placeholder-lbl,
+.toolbar-is-dark .url-placeholder-lbl {
+    color: rgba(245, 245, 247, 0.50);
+}
+
+button.url-inner-btn {
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+    border-radius: 11px;
+    min-width: 24px;
+    min-height: 24px;
+    padding: 0 4px;
+    opacity: 0.78;
+    transition: background-color 110ms ease, opacity 110ms ease;
+}
+
+button.url-inner-btn:hover {
+    background-color: rgba(0, 0, 0, 0.07);
+    opacity: 1.0;
+}
+
+.safari-dark button.url-inner-btn:hover,
+.safari-private button.url-inner-btn:hover,
+.toolbar-is-dark button.url-inner-btn:hover {
+    background-color: rgba(255, 255, 255, 0.13);
+}
+
+/* Integrated 2px Safari Blue Loading Progress Bar */
+progressbar.safari-progress {
+    min-height: 2px;
+    margin: 0 15px;
+}
+
+progressbar.safari-progress trough {
+    background-color: transparent;
+    border: none;
+    min-height: 2px;
+}
+
+progressbar.safari-progress progress {
+    background-color: #007aff;
+    border-radius: 2px;
+    min-height: 2px;
+}
+
+.safari-private progressbar.safari-progress progress {
+    background-color: #bf5af2;
+}
+
+/* Tahoe 27 Liquid Glass Tab Strip (Separate Mode) */
+.safari-tabbar {
+    background-color: #e8e9ed;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    padding: 3px 8px 4px 8px;
+    min-height: 32px;
+    transition: background-color 280ms ease;
+}
+
+.safari-dark .safari-tabbar {
+    background-color: #1e1e21;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.safari-private .safari-tabbar {
+    background-color: #1a1a1f;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.safari-tab {
+    background-color: transparent;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    padding: 3px 9px;
+    margin: 0 2px;
+    min-height: 26px;
+    transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.safari-tab:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+.safari-tab.active {
+    background-color: rgba(255, 255, 255, 0.88);
+    border-color: rgba(0, 0, 0, 0.08);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.safari-dark .safari-tab:hover,
+.safari-private .safari-tab:hover,
+.toolbar-is-dark .safari-tab:hover {
+    background-color: rgba(255, 255, 255, 0.07);
+}
+
+.safari-dark .safari-tab.active,
+.toolbar-is-dark .safari-tab.active {
+    background-color: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.12);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 1px 3px rgba(0, 0, 0, 0.24);
+}
+
+.safari-private .safari-tab.active {
+    background-color: rgba(255, 255, 255, 0.14);
+    border-color: rgba(191, 90, 242, 0.28);
+}
+
+/* Compact Inline Tabs inside Toolbar */
+.compact-tabs-box .safari-tab {
+    border-radius: 14px;
+    padding: 2px 9px;
+    min-height: 28px;
+}
+
+.safari-tab label {
+    font-size: 12px;
+    font-weight: 500;
+    color: #515154;
+}
+
+.safari-tab.active label {
+    color: #1d1d1f;
+    font-weight: 600;
+}
+
+.safari-dark .safari-tab label,
+.safari-private .safari-tab label,
+.toolbar-is-dark .safari-tab label {
+    color: #a1a1a6;
+}
+
+.safari-dark .safari-tab.active label,
+.safari-private .safari-tab.active label,
+.toolbar-is-dark .safari-tab.active label {
+    color: #f5f5f7;
+}
+
+button.tab-close-btn {
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+    border-radius: 5px;
+    min-width: 16px;
+    min-height: 16px;
+    padding: 0;
+    opacity: 0.42;
+    transition: opacity 110ms ease, background-color 110ms ease;
+}
+
+.safari-tab:hover button.tab-close-btn,
+.safari-tab.active button.tab-close-btn {
+    opacity: 0.85;
+}
+
+button.tab-close-btn:hover {
+    background-color: rgba(0, 0, 0, 0.10);
+    opacity: 1.0;
+}
+
+.safari-dark button.tab-close-btn:hover,
+.safari-private button.tab-close-btn:hover,
+.toolbar-is-dark button.tab-close-btn:hover {
+    background-color: rgba(255, 255, 255, 0.18);
+}
+
+/* Optional Favorites Bar (Ctrl+Shift+F) */
+.safari-favorites-bar {
+    background-color: rgba(242, 243, 246, 0.94);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    padding: 2px 12px;
+    min-height: 28px;
+}
+
+.safari-dark .safari-favorites-bar,
+.safari-private .safari-favorites-bar {
+    background-color: rgba(32, 32, 36, 0.94);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+button.favbar-item-btn {
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 12px;
+    font-weight: 400;
+    color: #3a3a3c;
+}
+
+button.favbar-item-btn:hover {
+    background-color: rgba(0, 0, 0, 0.06);
+}
+
+.safari-dark button.favbar-item-btn,
+.safari-private button.favbar-item-btn {
+    color: #d1d1d6;
+}
+
+.safari-dark button.favbar-item-btn:hover,
+.safari-private button.favbar-item-btn:hover {
+    background-color: rgba(255, 255, 255, 0.09);
+}
+
+/* Safari Liquid Glass Sidebar */
+.safari-sidebar {
+    background-color: rgba(240, 240, 244, 0.96);
+    border-right: 1px solid rgba(0, 0, 0, 0.09);
+    padding: 10px 8px;
+}
+
+.safari-dark .safari-sidebar,
+.safari-private .safari-sidebar {
+    background-color: rgba(32, 32, 36, 0.96);
+    border-right: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+button.sidebar-seg-btn {
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+    border-radius: 8px;
+    padding: 5px 6px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #6e6e73;
+    transition: background-color 140ms ease, color 140ms ease;
+}
+
+button.sidebar-seg-btn.active {
+    background-color: #ffffff;
+    color: #007aff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.10);
+}
+
+.safari-dark button.sidebar-seg-btn.active,
+.safari-private button.sidebar-seg-btn.active {
+    background-color: #3a3a3e;
+    color: #0a84ff;
+}
+
+button.sidebar-item-btn {
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+    border-radius: 8px;
+    padding: 6px 8px;
+    color: #1d1d1f;
+    transition: background-color 110ms ease;
+}
+
+button.sidebar-item-btn:hover {
+    background-color: rgba(0, 122, 255, 0.12);
+}
+
+.safari-dark button.sidebar-item-btn,
+.safari-private button.sidebar-item-btn {
+    color: #f5f5f7;
+}
+
+/* Safari Floating Find Bar */
+.safari-find-bar {
+    background-color: rgba(246, 247, 250, 0.96);
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-radius: 12px;
+    padding: 6px 10px;
+    margin: 10px 14px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+}
+
+.safari-dark .safari-find-bar,
+.safari-private .safari-find-bar {
+    background-color: rgba(40, 40, 44, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48);
+}
+
+/* Floating Bottom-Left Link Hover Status Pill */
+.safari-status-pill {
+    background-color: rgba(246, 247, 250, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.10);
+    border-radius: 8px;
+    padding: 3px 10px;
+    margin: 0 0 8px 8px;
+    font-size: 11px;
+    color: #424245;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.10);
+}
+
+.safari-dark .safari-status-pill,
+.safari-private .safari-status-pill {
+    background-color: rgba(38, 38, 42, 0.95);
+    border-color: rgba(255, 255, 255, 0.11);
+    color: #d1d1d6;
+}
+
+/* Liquid Glass Popovers & Custom macOS Tahoe Right-Click Context Menu */
+popover.safari-popover {
+    background-color: rgba(255, 255, 255, 0.94);
+    border: 1px solid rgba(0, 0, 0, 0.10);
+    border-radius: 14px;
+    padding: 8px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.18), 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.safari-dark popover.safari-popover,
+.safari-private popover.safari-popover {
+    background-color: rgba(40, 40, 44, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+}
+
+popover.safari-context-menu {
+    background-color: rgba(252, 252, 254, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.11);
+    border-radius: 12px;
+    padding: 5px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.20), 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.safari-dark popover.safari-context-menu,
+.safari-private popover.safari-context-menu {
+    background-color: rgba(38, 38, 44, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 16px 42px rgba(0, 0, 0, 0.58);
+}
+
+button.ctx-menu-item {
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+    border-radius: 7px;
+    padding: 5px 10px;
+    min-height: 24px;
+    font-size: 13px;
+    font-weight: 400;
+    color: #1d1d1f;
+    transition: background-color 80ms ease;
+}
+
+.safari-dark button.ctx-menu-item,
+.safari-private button.ctx-menu-item {
+    color: #f5f5f7;
+}
+
+button.ctx-menu-item:hover {
+    background-color: #007aff;
+    color: #ffffff;
+}
+
+.safari-dark button.ctx-menu-item:hover,
+.safari-private button.ctx-menu-item:hover {
+    background-color: #0a84ff;
+    color: #ffffff;
+}
+
+button.ctx-menu-item:disabled,
+button.ctx-menu-item:disabled label {
+    opacity: 1.0;
+    color: rgba(60, 60, 67, 0.42);
+}
+
+.safari-dark button.ctx-menu-item:disabled,
+.safari-dark button.ctx-menu-item:disabled label,
+.safari-private button.ctx-menu-item:disabled,
+.safari-private button.ctx-menu-item:disabled label {
+    opacity: 1.0;
+    color: rgba(235, 235, 245, 0.42);
+}
+
+.ctx-shortcut-lbl {
+    font-size: 11.5px;
+    opacity: 0.55;
+}
+
+.ctx-menu-sep {
+    background-color: rgba(0, 0, 0, 0.09);
+    min-height: 1px;
+    margin: 4px 8px;
+}
+
+.safari-dark .ctx-menu-sep,
+.safari-private .ctx-menu-sep {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.private-badge {
+    background-color: rgba(142, 142, 147, 0.28);
+    color: #ffffff;
+    border-radius: 9px;
+    padding: 2px 9px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-right: 4px;
+}
+
+/* Tab Overview Grid */
+.tab-overview-bg {
+    background-color: #f2f2f7;
+    padding: 26px;
+}
+
+.safari-dark .tab-overview-bg,
+.safari-private .tab-overview-bg {
+    background-color: #1c1c1e;
+}
+
+button.overview-card {
+    background-color: #ffffff;
+    background-image: none;
+    border: 1px solid rgba(0, 0, 0, 0.09);
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.07);
+    min-width: 220px;
+    min-height: 110px;
+    transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+button.overview-card:hover {
+    border-color: #007aff;
+    box-shadow: 0 6px 20px rgba(0, 122, 255, 0.18);
+}
+
+.safari-dark button.overview-card,
+.safari-private button.overview-card {
+    background-color: #2c2c2e;
+    border-color: rgba(255, 255, 255, 0.10);
+    color: #f5f5f7;
+}
